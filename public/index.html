@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#12251f">
+    <meta name="description" content="Arkadaşınla birlikte bilet satıp otogar yazıhanesini işlet.">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/style.css">
+    <title>Otogar Yazıhane Simülatörü</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Otogar ana sayfa">
+          <span class="brand-mark">◆</span>
+          <span>OTOGAR <small>YAZIHANE SİMÜLATÖRÜ</small></span>
+        </a>
+        <div class="top-actions">
+          <button id="install" class="button button-quiet" hidden>Uygulamayı yükle</button>
+          <span id="connection" class="connection"><i></i> Bağlanıyor</span>
+        </div>
+      </header>
+
+      <section id="lobby" class="lobby">
+        <div class="hero">
+          <p class="eyebrow">ESENLER OTOGARI · GİŞE 04</p>
+          <h1>İyi yolculuklar,<br><em>hoş geldiniz.</em></h1>
+          <p class="intro">Yazıhanenin başına geç, yolcuları karşıla ve biletleri doğru koltuklara kes. Arkadaşınla aynı kasada çalışmak için bir oda kur.</p>
+          <div class="features">
+            <span>✦ İki kişilik çevrimiçi oyun</span>
+            <span>✦ Telefona yüklenebilir</span>
+          </div>
+        </div>
+        <form id="room-form" class="room-card">
+          <label for="player-name">Yazıhaneci adı</label>
+          <input id="player-name" maxlength="24" placeholder="Adını yaz" autocomplete="nickname" required>
+          <button class="button button-primary full" type="submit">Yeni oda kur <span>↗</span></button>
+          <div class="separator"><span>ya da davete katıl</span></div>
+          <label for="room-code">Arkadaşının oda kodu</label>
+          <div class="join-row">
+            <input id="room-code" maxlength="6" placeholder="Örn. 4K8M2P" autocomplete="off">
+            <button id="join" class="button button-dark" type="button">Katıl</button>
+          </div>
+          <p id="lobby-message" class="message" role="status"></p>
+          <p class="card-foot">Oda en fazla 2 oyuncu alır. Bağlantı için internet gerekir.</p>
+        </form>
+      </section>
+
+      <section id="game" class="game" hidden>
+        <div class="game-heading">
+          <div>
+            <p class="eyebrow">ESENLER OTOGARI · CANLI GİŞE</p>
+            <h1>Yazıhane <em>açık.</em></h1>
+          </div>
+          <div class="room-badge">ODA <b id="room-display">------</b><button id="copy-code" title="Oda kodunu kopyala" aria-label="Oda kodunu kopyala">▣</button></div>
+        </div>
+        <div class="stats">
+          <article class="stat"><span>KASA</span><strong id="money">0 <small>TL</small></strong></article>
+          <article class="stat"><span>SATILAN BİLET</span><strong id="tickets">0</strong></article>
+          <article class="stat players-stat"><span>EKİP</span><strong id="players">Sen</strong></article>
+        </div>
+        <div class="workspace">
+          <section class="panel passenger-panel">
+            <div class="panel-head"><span class="step">01</span><div><h2>Yolcu</h2><p>Gişedeki sıradaki misafir</p></div></div>
+            <div id="passenger-card" class="passenger-card empty">
+              <span class="avatar">☺</span>
+              <div><strong>Yolcu bekleniyor</strong><p>Yeni yolcu çağırarak oyuna başla.</p></div>
+            </div>
+            <div class="passenger-actions">
+              <button id="new-passenger" class="button button-primary">＋ Yolcu çağır</button>
+              <button id="dismiss" class="button button-quiet" disabled>Sonraki yolcu</button>
+            </div>
+            <p id="game-message" class="message" role="status"></p>
+          </section>
+
+          <section class="panel sale-panel">
+            <div class="panel-head"><span class="step">02</span><div><h2>Bilet kes</h2><p>Yolcunun isteğine göre güzergâh ve koltuk seç</p></div></div>
+            <label for="city">Varış noktası</label>
+            <select id="city" disabled>
+              <option value="">Şehir seç</option>
+              <option value="Ankara">Ankara · 550 TL</option>
+              <option value="İzmir">İzmir · 950 TL</option>
+              <option value="Muğla">Muğla · 1.400 TL</option>
+              <option value="Antalya">Antalya · 1.200 TL</option>
+              <option value="Bursa">Bursa · 400 TL</option>
+            </select>
+            <div class="seat-heading"><label>Koltuk seçimi</label><span id="seat-count">0 / 0</span></div>
+            <div id="seat-map" class="seat-map" aria-label="Otobüs koltuk planı"></div>
+            <div class="legend"><span><i class="free"></i> Boş</span><span><i class="chosen"></i> Seçili</span><span><i class="occupied"></i> Dolu</span></div>
+            <button id="sell" class="button button-primary full sell-button" disabled>Bileti sat <span id="total"></span></button>
+          </section>
+        </div>
+        <section class="panel sales-panel">
+          <div class="panel-head"><span class="step">03</span><div><h2>Son işlemler</h2><p>Bu odadaki ortak satış geçmişi</p></div></div>
+          <div id="sales" class="sales-list"><p class="muted">Henüz bilet kesilmedi.</p></div>
+        </section>
+        <footer class="game-footer"><button id="leave" class="button button-quiet">Odadan ayrıl</button><span>Oda kodunu arkadaşına gönder, aynı yazıhanede çalışın.</span></footer>
+      </section>
+      <footer class="site-footer">OTOGAR YAZIHANE SİMÜLATÖRÜ <span>·</span> Ulaşım oyunu, gerçek bilet değildir.</footer>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

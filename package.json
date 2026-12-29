@@ -1,0 +1,14 @@
+{
+  "name": "otogar-yazihane-simulator-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turkish bus terminal ticket-office game with online multiplayer",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
