@@ -14,6 +14,8 @@ Tarayıcıda `http://localhost:3000` adresini açın. Aynı ağdaki oyuncular bi
 
 ## İnternete dağıtma (Render)
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/urazkaracelik611-ai/Otogar-Yazihane-Simulator-Online)
+
 Depoyu Render hesabına bağlayıp **New → Blueprint** ile `render.yaml` dosyasını seçerek ücretsiz web servisi oluşturun. Servis adresini iki oyuncu da açabilir; ana ekrandan bir oyuncu oda kurar, diğeri oda koduyla katılır. Ücretsiz servis boşta kaldığında uykuya geçebilir; yeniden başladığında açık odalar sıfırlanır.
 
 ## Telefona yükleme
